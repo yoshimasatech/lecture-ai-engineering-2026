@@ -4,33 +4,33 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
-- STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
+- STEP 3 の plan の最後の行：未実施（AWS SSOにログインできず、planを実行していない）
+- STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：未実施
 
 ```text
-
+AWS未認証のためplanなし
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
-- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+- STEP 4 の apply の最後の行：未実施（AWSリソースは作成していない）
+- STEP 4 の `cloudfront_distribution_id`：未実施
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：未実施
+- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：未実施
 
 ```text
-
+AWS未認証のためデプロイ・API呼び出し・ログ確認なし
 ```
 
-- 気づき・疑問：
+- 気づき・疑問：ローカルで `terraform fmt -check`、`terraform init -backend=false` と `terraform validate`、フロントエンドの `npm ci` と `npm run build` は成功した。一方、AWS SSOで認証できないため、AWS上のplan/apply・公開範囲・ログ・費用は確認していない。リソースは作成していない。
 
 ## 宿題
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
-- 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
-- AI ツールを使った箇所と、自分で確かめた範囲：
-- 気づき・疑問：
+- どこまで進んだか：基礎（ローカル準備まで。AWS認証ができず未完了）
+- やったこと：Terraformから構成と認証・公開範囲の設計を確認し、AWSバックエンドを使わない構文検証とフロントエンドのローカルビルドを行った。
+- 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：動作は未確認。設計上、CloudFrontが画面を配信し、S3バケットは非公開でCloudFrontからのみ読み取り可能。Cognitoは `allowed_emails` の利用者だけを登録し、API Gatewayの `POST /chat` はCognito認証を要求する。LambdaがBedrockを呼び出し、CloudWatch Logsへ記録する。実デプロイ・利用者アクセス・ログ・トークン数は未確認。実測値がないため月額は未算出。
+- AI ツールを使った箇所と、自分で確かめた範囲：AIでTerraform構成の整理を行った。自分でローカルのTerraform検証とフロントエンドビルドを実行して確認した。AWSの実行結果は確認していない。
+- 気づき・疑問：AWSにログインできない場合、共有Bedrockへの切り替え以前にAWSリソースを作成できない。認証が可能になれば、planで変更内容を確認してから基礎のデプロイを続ける。
 
 ### 実装 の記録
 
